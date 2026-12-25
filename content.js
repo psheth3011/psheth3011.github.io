@@ -64,7 +64,7 @@ export const jobs = [
   },
   {
     role: 'Business Analyst Intern', place: 'Jay Shyam Spices, Mumbai', dates: 'Jan 2025 \u2013 Jun 2025',
-    points: ['Built a client concentration report showing that the top 3 firms made up 48% of total sales, and recommended ways to strengthen retention.',
+    points: ['Analyzed company sales data to show how much revenue depended on a few large clients, and recommended ways to keep them.',
       'Managed the company\'s databases in SQL, including its sales data.', 'Built reports and interactive dashboards in Excel and Power BI, and presented insights in team meetings.'],
   },
 ];
