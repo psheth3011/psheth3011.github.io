@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company Policy RAG Assistant, by Pratham Sheth</title>
+<meta name="description" content="An AI assistant that answers staff questions from company policies and shows the section each answer came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--page:#10151f;--bar:#0a0e16;--card:#182030;--me:#25314a;--line:#2b3850;--edge:#5a6d8f;--ink:#e9eef6;--soft:#a5b4ca;--green:#4be3a0;--green2:#143a2d;--amber:#ffc45e;--amber2:#2e2614}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.6 "Space Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}a{color:var(--green);text-underline-offset:4px}:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+main,.top{max-width:1120px;margin:auto;padding:0 clamp(18px,4vw,40px)}.top{padding-top:22px}
+.intro{padding:clamp(36px,6vw,72px) 0 clamp(32px,4vw,48px)}h1{font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:-.03em;max-width:15ch}
+.intro p{margin-top:18px;max-width:60ch;font-size:clamp(18px,1.7vw,21px)}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}section{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.soft{color:var(--soft);max-width:64ch}
+.demo{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);gap:28px;margin-top:24px}
+.pick{display:grid;gap:8px;align-content:start}.pick button{font:inherit;font-size:16px;line-height:1.35;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;cursor:pointer}
+.pick button:hover{border-color:var(--green)}.pick button[aria-pressed=true]{border-color:var(--green);background:var(--green2)}
+.log{display:flex;flex-direction:column;gap:14px;min-height:430px}
+.you{align-self:flex-end;background:var(--me);padding:10px 16px;border-radius:10px 10px 2px 10px;max-width:85%}
+.reply{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;display:grid;gap:12px;font-size:17px}.reply .lead{font-weight:700;font-size:19px;line-height:1.35}
+.reply.chat .lead{font-weight:400;font-size:17px;line-height:1.55}.reply.decision{background:var(--amber2);border-color:#7a6128}.reply.decision .lead{color:var(--amber)}
+.reply ul{padding-left:20px;display:grid;gap:6px}.src{border-top:1.5px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--soft)}.src b{font-weight:400;color:var(--green);background:var(--green2);border-radius:4px;padding:3px 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,5vw,64px)}ol,.two ul{padding-left:22px;display:grid;gap:12px}
+.big{font-weight:700;font-size:clamp(52px,8vw,96px);line-height:1;letter-spacing:-.03em;color:var(--green)}
+.open{display:inline-block;background:var(--green);color:#07281b;font-weight:700;font-size:18px;text-decoration:none;padding:12px 24px;border-radius:8px}.open:hover{background:#7bf0bd}.soft b{color:var(--ink)}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}.log{min-height:0}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html#work">Back to Pratham's projects</a></div>
+<main>
+<div class="intro"><h1>Company Policy RAG Assistant</h1>
+<p>Staff ask a question the way they'd text a friend. The assistant finds the right company policy, answers in plain words, and shows the section it used. If a manager or HR has to decide, it says so.</p>
+<p class="live"><a class="open" href="https://alderwell-policy-assistant.onrender.com/" target="_blank" rel="noopener">Open the live app</a></p>
+<p class="soft">Sign in with username <b>Alex</b> and password <b>Alex123</b>. If nobody has used it for a while, it can take a minute or two to wake up.</p>
+<p class="soft">Alderwell Pharmacy is a made-up company, and its policies were written for this demo.</p></div>
+
+<section><h2>See it answer</h2>
+<p class="soft">These are real answers recorded from the app. To ask your own questions, open the live app. The spelling mistakes are deliberate.</p>
+<div class="demo"><div class="pick" id="pick"></div><div class="log" id="log" aria-live="polite"></div></div></section>
+
+<section><h2>How it works</h2><div class="two">
+<ol><li>A keyword search (BM25, with typo repair) picks the closest of 67 policy sections.</li><li>Claude Haiku 5.5 reads the question, those sections and the title of every other section. If the right one is missing, it asks for it by number.</li><li>It writes a short answer and names the sections it used.</li></ol>
+<ul><li>An answer is only shown with sections the AI was actually given.</li><li>If it uses a number that isn't in those sections, the question or the employee's details, the app shows the policy text instead.</li><li>If the AI is unavailable, the app falls back to quoting the policy.</li><li>Holiday dates and notice periods are worked out by code, not by the AI.</li></ul></div></section>
+
+<section><h2>How well it did</h2><div class="two"><div><p class="big">161 of 162</p><p>test questions got the right policy section or the right type of response, including misspelled and off-topic ones.</p></div>
+<ul><li>The policies and the test questions were both written for this project, so treat this as a first check. The next test is with questions from people who haven't seen the policies.</li><li>The test checks which policy it found, not every word. The AI can still add small details: in the salary answer above, the policy says “within 30 days” and the AI added “of the problem”.</li><li>Each question cost less than a tenth of a cent in testing.</li></ul></div></section>
+
+<section><h2>Built with</h2><p class="soft">Python, the Anthropic API, structured outputs, BM25 search, and plain HTML, CSS and JavaScript, with a login, a daily question limit and automated tests. Built with the help of AI coding tools.</p></section>
+</main>
+<script type="application/json" id="data">[[{"q": "hey i amill today i wont be coming", "kind": "policy", "lead": "Since you are too ill to work today, you need to phone your branch manager at least 1 hour before your shift starts.", "steps": ["A text message or email is not enough, so make a phone call.", "If you cannot reach your manager, call the duty line and leave a number.", "Call again each day you are off unless you have a doctor's note.", "You can self-certify for the first 3 days of sickness, and from day 4 you need a doctor's note."], "quote": "", "src": ["2.1 Calling in sick", "2.2 When a doctor's note is needed"]}], [{"q": "Can I take 3 holidays next month?", "kind": "policy", "lead": "Yes, you can ask for 3 days off next month, but your branch manager has to approve it first.", "steps": ["Send the request in the staff portal, since a holiday is not confirmed until it is approved there.", "Give at least 2 weeks of notice for 3 days, so if you ask today the earliest start is 7 January.", "Your branch manager answers within 3 working days, and you can't book travel until it is confirmed.", "Your allowance restarts on 1 January with 20 days, so this won't use the 8 days you have left now."], "quote": "", "src": ["1.2 How much notice to give", "1.3 Who approves holiday", "1.1 Holiday allowance"]}, {"q": "and what if he says no", "kind": "policy", "lead": "If your branch manager says no, the holiday is not confirmed, so you shouldn't book travel or make plans around it.", "steps": ["A manager can decline a request if two people in the same branch are already off on that date.", "Ask your branch manager why, and whether another date could work for the same 3 days.", "If you need the time off, send a new request in the staff portal with at least 2 weeks of notice for 3 days."], "quote": "", "src": ["1.3 Who approves holiday", "1.2 How much notice to give"]}], [{"q": "Can you increase my salary?", "kind": "decision", "lead": "I can't approve a raise, because only HR makes that final decision, based on your manager's recommendation.", "steps": ["Pay is reviewed once a year, in April, and your manager recommends an increase based on your performance review.", "If you want to talk about your salary at another time, ask your manager for a pay conversation."], "quote": "", "src": ["5.2 Pay reviews and raises"]}], [{"q": "I did not get my salary", "kind": "policy", "lead": "Sorry that your salary hasn't arrived, Alex. Please email payroll with your payslip if your pay looks wrong.", "steps": ["Salaries are paid by bank transfer on the last working day of each month, and payslips appear in the staff portal 2 days earlier.", "Email payroll with your payslip within 30 days of the problem.", "Underpayments of more than $50 are corrected within 3 working days; smaller amounts are corrected in the next month's pay."], "quote": "", "src": ["5.1 Payday", "5.3 Mistakes in your pay"]}], [{"q": "can i bring my dog to work", "kind": "none", "lead": "I couldn't find that in Alderwell's policies, so I don't want to guess.", "steps": ["Your branch manager or HR can tell you."], "quote": "", "src": []}], [{"q": "who won the match yesterday", "kind": "chat", "lead": "I'm sorry, I can't check match results because I don't have access to the internet, so I don't know who won yesterday. A sports news site or app will have the final score.", "steps": [], "quote": "", "src": []}]]</script>
+<script>
+const chats=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k.filter(Boolean));return n};
+function show(i){
+  [...$('pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('log').replaceChildren(...chats[i].flatMap(a=>[el('p',{className:'you',textContent:a.q}),el('div',{className:'reply '+a.kind},el('p',{className:'lead',textContent:a.lead}),
+    a.steps.length?el('ul',{},...a.steps.map(s=>el('li',{textContent:s}))):null,a.quote&&el('p',{textContent:a.quote}),
+    a.src.length?el('div',{className:'src'},'From:',...a.src.map(s=>el('b',{textContent:s}))):null)]));
+}
+chats.forEach((c,i)=>$('pick').append(el('button',{type:'button',textContent:c.map(a=>a.q).join(' \u2192 '),onclick:()=>show(i)})));
+show(0);
+</script>
+</body>
+</html>

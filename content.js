@@ -11,6 +11,19 @@ export const links = {
 // code: 'link to the GitHub repository', demo: 'link to a live version'
 export const projects = [
   {
+    title: 'Company Policy RAG Assistant',
+    demo: 'projects/company-policy-rag-assistant.html',
+    image: 'images/company-policy-rag-assistant.jpg',
+    alt: 'The assistant answering a question about calling in sick, with the policy section it used',
+    summary: 'An AI assistant that answers staff questions from company policies and shows the section each answer came from. Built for a made-up pharmacy.',
+    points: [
+      'Understands typos, slang and follow-up questions.',
+      'Checks each answer: it can only cite policy sections it was given, and unsupported numbers are replaced with the policy text.',
+      'Says when a person has to decide, such as a raise, instead of guessing.',
+    ],
+    stats: [['161/162', 'test questions, written for this project, got the right policy or type of response'], ['67', 'sample policy sections it can search']],
+  },
+  {
     title: 'Multi League Football Prediction Model',
     demo: 'projects/multi-league-football-prediction-model.html',
     image: 'images/multi-league-football-prediction-model.png',
