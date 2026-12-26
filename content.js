@@ -49,6 +49,19 @@ export const projects = [
     ],
     stats: [['0.70', 'R\u00b2 on hosts held out of training'], ['34,730', 'Hawaii listings'], ['21%', 'median price error, approximately']],
   },
+  {
+    title: 'StageView 3D',
+    demo: 'projects/stageview-3d.html',
+    image: 'images/stageview-3d/11-pit.jpg',
+    alt: 'The view from the VIP Pit during the show, with the price and view details for that spot',
+    summary: 'A 3D concert ticketing demo that lets you see the stage from a seat before you pay for it. Set in a made-up stadium.',
+    points: [
+      'Sit or stand in any place, look around, and compare two or three views side by side.',
+      'Recommends seats for a budget and gives the reason for each one, with fees included.',
+      'Works out how much of the performer and screens you can see, and names what is in the way.',
+    ],
+    stats: [['43,320', 'places to see the stage from'], ['6', 'ticket areas, each with its own prices']],
+  },
 ];
 
 export const jobs = [
